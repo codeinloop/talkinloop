@@ -22,7 +22,7 @@
     "@types/node": "^22.20.7",
     "@types/qrcode": "^1.5.6",
     "@types/ws": "^8.18.2",
-    "typescript": "^5.9.3"
+    "typescript": "^7.0.2"
   },
   "author": "Danilo Dorgam (https://codeinloop.com.br/links)"
 }

@@ -12,8 +12,7 @@
     "pdf": "npm run build && node scripts/pdf.mjs",
     "png": "npm run build && node scripts/pdf.mjs --png",
     "typecheck": "node scripts/prepare.mjs && tsc --noEmit",
-    "new": "node scripts/new-talk.mjs",
-    "lint": "next lint"
+    "new": "node scripts/new-talk.mjs"
   },
   "dependencies": {
     "html-to-image": "1.11.13",

@@ -25,7 +25,7 @@ services:
     restart: unless-stopped
 
   tunnel:
-    image: cloudflare/cloudflared:2026.10.2
+    image: cloudflare/cloudflared:2026.11.2
     # padrão: túnel rápido para o app. Com TUNNEL_ARGS=run e TUNNEL_TOKEN no .env, túnel nomeado.
     command: tunnel --metrics 0.0.0.0:2000 ${TUNNEL_ARGS:---url http://app:8080}
     environment:

@@ -6,6 +6,7 @@ The slides are React (a Next.js static export) and the live server is TypeScript
 
 ## Pages
 
+- [Guide for coding agents](https://talkinloop.codeinloop.com.br/agente.md): how an agent running on someone's computer checks and installs what is missing, builds a talk with them, validates every slide and starts it (in Portuguese)
 - [Talk in Loop (English)](https://talkinloop.codeinloop.com.br/en/index.md): what it does, how to start, features and FAQ
 - [Talk in Loop (Português)](https://talkinloop.codeinloop.com.br/index.md): the same page in Portuguese
 

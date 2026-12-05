@@ -10,17 +10,17 @@ Free and open source. No account for you, no sign-up for the audience. All you n
 
 ## Not a terminal person? Ask an agent
 
-Paste the request below into an AI agent that runs commands on your computer, such as Claude Code (also in the Claude desktop app), Codex or Cursor. It installs whatever is missing, always with your permission, and builds the talk with you.
+Copy the request below and paste it into an AI agent that runs commands on your computer: Claude Code (in the Claude desktop app or in the terminal), Codex or Cursor. It downloads our guide and follows it step by step: checks what is missing, installs it with your permission, builds the talk with you, reviews every slide and gets it running.
 
 ```text
-I want to make a presentation with Talk in Loop (https://github.com/codeinloop/talkinloop). I can't code: do each step for me and talk to me in plain English, even though the project's guides are in Portuguese.
+I want to create and present a talk with Talk in Loop. In this computer's terminal, save the guide:
 
-1. Find out whether my computer runs Windows, macOS or Linux and check whether I have Git, Node.js 22.18 or newer, Docker, and Chrome or Edge. Install whatever is missing the official way for my system. Before each install, tell me what you are installing and why, and let me know when I need to type my password, click something on screen or restart the computer.
-2. Download the project to a folder that is easy to find, read AGENTS.md and follow the skill in .claude/skills/nova-apresentacao. If I already have slides, use .claude/skills/migrar-apresentacao instead.
-3. Ask me what the skill asks for (topic, audience, length, the one sentence the audience should take home) and whether I have an outline, an article or a slide file to reuse.
-4. Render the slides as images, check that nothing is cut off and show them to me.
-5. Start the presentation with Docker and explain which link I open on the laptop connected to the projector, which address the audience uses and how I change slides from my phone. Remind me that the link with the token is mine alone and must never appear on the big screen.
+curl -fsSL https://talkinloop.codeinloop.com.br/agente.md -o "$HOME/talkinloop-guia.md"
+
+(in Windows PowerShell: curl.exe -fsSL, saving to "$HOME\talkinloop-guia.md"). Read the saved file in full, down to the last line, "fim do guia", and follow it from start to finish without skipping any phase. The guide is in Portuguese; talk to me in English. If you cannot run commands on this computer, tell me and stop.
 ```
+
+It does not work in a regular chat, such as ChatGPT or Claude in the browser: the agent has to run commands on your computer. [See the guide it follows](https://talkinloop.codeinloop.com.br/agente.md) (in Portuguese).
 
 ## The phone is already in the audience's hand
 

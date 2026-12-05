@@ -162,6 +162,20 @@ for (const page of PAGES) {
     for (const ref of refs.filter((r) => r?.startsWith(`${ORIGIN}/`))) assert.ok(exists(fileFor(ref)), ref);
   });
 
+  test(`${page.file}: the prompt for an AI agent is on the page and in the Markdown copy`, () => {
+    const { html } = load();
+    const block = html.match(/<div class="term" id="prompt">([\s\S]*?)<\/div>/);
+    assert.ok(block, "no #prompt");
+    assert.match(html, /<button type="button" id="copyPrompt">/);
+    const prompt = block[1].trim();
+    assert.doesNotMatch(prompt, /<|&/, "the prompt is copied as text: no markup");
+    assert.ok(prompt.includes("https://github.com/codeinloop/talkinloop"));
+    for (const [, skill] of prompt.matchAll(/(\.claude\/skills\/[\w-]+)/g)) {
+      assert.ok(existsSync(fileURLToPath(new URL(`../${skill}/SKILL.md`, import.meta.url))), skill);
+    }
+    assert.ok(read(page.file.replace(/index\.html$/, "index.md")).includes(prompt), "the Markdown copy has another prompt");
+  });
+
   test(`${page.file}: icons`, () => {
     const { html, links } = load();
     for (const rel of ["icon", "apple-touch-icon"]) {

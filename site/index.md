@@ -8,6 +8,20 @@ Grátis e de código aberto. Sem conta para você, sem cadastro para a plateia. 
 - Código: https://github.com/codeinloop/talkinloop
 - [English](https://talkinloop.codeinloop.com.br/en/)
 
+## Não usa terminal? Peça para um agente
+
+Cole o pedido abaixo num agente de IA que roda comandos no seu computador, como o Claude Code (também no app de desktop do Claude), o Codex ou o Cursor. Ele instala o que faltar, sempre com a sua permissão, e monta a apresentação junto com você.
+
+```text
+Quero montar uma apresentação com o Talk in Loop (https://github.com/codeinloop/talkinloop). Não sei programar: faça cada passo por mim e fale comigo sem jargão.
+
+1. Descubra se o meu computador é Windows, macOS ou Linux e confira se tenho Git, Node.js 22.18 ou mais novo, Docker e o Chrome ou o Edge. Instale o que faltar pelo jeito oficial do meu sistema. Antes de cada instalação, diga o que vai instalar e para quê, e me avise quando eu precisar digitar a senha, clicar em algo na tela ou reiniciar o computador.
+2. Baixe o projeto numa pasta fácil de achar, leia o AGENTS.md e siga a skill em .claude/skills/nova-apresentacao. Se eu já tiver slides prontos, use a .claude/skills/migrar-apresentacao.
+3. Me pergunte o que a skill pede (tema, público, tempo de fala, a frase que a plateia deve levar para casa) e se tenho um roteiro, um artigo ou um arquivo de slides para aproveitar.
+4. Gere as imagens dos slides, confira se nada ficou cortado e me mostre.
+5. Suba a apresentação com o Docker e me explique qual link abro no notebook ligado ao projetor, qual endereço a plateia usa e como passo os slides pelo celular. Lembre que o link com token é só meu e não pode aparecer no telão.
+```
+
 ## O celular já está na mão da plateia
 
 Hoje ele compete com você. Aqui ele vira parte da palestra.

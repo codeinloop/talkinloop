@@ -3,8 +3,8 @@ const lang = document.documentElement.lang === "en" ? "en" : "pt";
 
 // os textos que mudam com a demonstração; o resto está escrito em cada página
 const TEXT = {
-  pt: { openPoll: "Abrir votação", closePoll: "Fechar votação", hint: "Toque numa reação aqui embaixo e olhe para o telão.", hintPoll: "A votação abriu: escolha.", hintVoted: "Contado. Dá para mudar de ideia.", copy: "Copiar os comandos", copied: "Copiado" },
-  en: { openPoll: "Open poll", closePoll: "Close poll", hint: "Tap a reaction down here and look at the big screen.", hintPoll: "The poll is open: pick one.", hintVoted: "Counted. You can change your mind.", copy: "Copy the commands", copied: "Copied" },
+  pt: { openPoll: "Abrir votação", closePoll: "Fechar votação", hint: "Toque numa reação aqui embaixo e olhe para o telão.", hintPoll: "A votação abriu: escolha.", hintVoted: "Contado. Dá para mudar de ideia.", copy: "Copiar os comandos", copyPrompt: "Copiar o pedido", copied: "Copiado" },
+  en: { openPoll: "Open poll", closePoll: "Close poll", hint: "Tap a reaction down here and look at the big screen.", hintPoll: "The poll is open: pick one.", hintVoted: "Counted. You can change your mind.", copy: "Copy the commands", copyPrompt: "Copy the request", copied: "Copied" },
 };
 const t = (k) => TEXT[lang][k];
 
@@ -72,9 +72,11 @@ new IntersectionObserver((entries, io) => {
   ["👏", "👏", "❤️", "👏", "🔥", "👏"].forEach((e, i) => setTimeout(() => fly(e), 500 + i * 260));
 }, { threshold: 0.4 }).observe($("demo"));
 
-$("copy").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText("git clone https://github.com/codeinloop/talkinloop\ncd talkinloop\ndocker compose up --build\n"); $("copy").textContent = t("copied"); setTimeout(() => { $("copy").textContent = t("copy"); }, 1600); } catch {}
-});
+async function copy(button, key, value) {
+  try { await navigator.clipboard.writeText(value); button.textContent = t("copied"); setTimeout(() => { button.textContent = t(key); }, 1600); } catch {}
+}
+$("copy").addEventListener("click", () => copy($("copy"), "copy", "git clone https://github.com/codeinloop/talkinloop\ncd talkinloop\ndocker compose up --build\n"));
+$("copyPrompt").addEventListener("click", () => copy($("copyPrompt"), "copyPrompt", $("prompt").textContent.trim() + "\n"));
 
 // quem chega pelo celular, no meio de uma palestra, não vai rodar Docker agora: manda o link para depois
 if (navigator.share && matchMedia("(pointer: coarse)").matches) {

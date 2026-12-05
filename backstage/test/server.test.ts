@@ -102,6 +102,7 @@ test("a página da plateia vem do deck.config.json, com o texto escapado", async
   assert.match(html, /"id":"rocket"/);
   assert.match(html, /example\.com\/fonte/);
   assert.match(html, /<h2>Links citados<\/h2>/);
+  assert.match(html, /href="https:\/\/talkinloop\.codeinloop\.com\.br\/"/);
   assert.doesNotMatch(html, /\{\{[\w.]+\}\}/);
 });
 
@@ -111,6 +112,7 @@ test("lang en: página da plateia, área negada, métricas e terminal em inglês
   assert.match(page, /<html lang="en">/);
   assert.match(page, /<h2>Links mentioned<\/h2>/);
   assert.match(page, /"live":"live"/);
+  assert.match(page, /href="https:\/\/talkinloop\.codeinloop\.com\.br\/en\/"/);
   assert.match(await text(en.base + "/apresentador/"), /Presenter area/);
   assert.match(await text(en.base + "/apresentador/metricas", { headers: { cookie } }), /<h1>Talk metrics<\/h1>/);
   await sleep(200);

@@ -15,6 +15,7 @@ const ptBR = {
     no: "não",
     source: "código-fonte desta página (AGPL-3.0)",
     poweredBy: "Feito com Talk in Loop",
+    site: "https://talkinloop.codeinloop.com.br/",
   },
   denied: {
     title: "Área do apresentador",
@@ -97,6 +98,7 @@ const en: Messages = {
     no: "no",
     source: "source code of this page (AGPL-3.0)",
     poweredBy: "Powered by Talk in Loop",
+    site: "https://talkinloop.codeinloop.com.br/en/",
   },
   denied: {
     title: "Presenter area",

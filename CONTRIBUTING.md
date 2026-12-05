@@ -33,6 +33,7 @@ To run it the way a user does: `docker compose up --build` from the repository r
 | `deck/talks/starter` | the starter talk every new talk is copied from |
 | `backstage/` | the live server; `protocol.ts` has every WebSocket message |
 | `.claude/skills/` | the skills that create and migrate talks |
+| `site/` | the landing page, published to GitHub Pages |
 
 [`AGENTS.md`](AGENTS.md) (in Portuguese) documents the slide format, the blocks and the theme
 tokens.
@@ -44,6 +45,7 @@ Run these before opening a pull request; CI runs the same ones.
 ```bash
 cd deck && npm run typecheck && npm run build
 cd ../backstage && npm run typecheck && npm test
+cd .. && node --test test/site.test.mjs   # only if you changed site/
 ```
 
 If you changed anything visual, run `npm run png` in `deck/` and look at the images in
@@ -68,6 +70,9 @@ If you changed anything visual, run `npm run png` in `deck/` and look at the ima
   talk and a row to the blocks table in `AGENTS.md`.
 - **Comments** explain why, when the code cannot: a security reason, a platform workaround, a
   timing that another part depends on. Do not describe what the code already says.
+- **The landing page** exists in Portuguese (`site/index.html`) and English (`site/en/index.html`),
+  each with a Markdown copy (`index.md`) for AI agents and the FAQ repeated in the JSON-LD. A text
+  change goes into all four; a new page goes into `site/sitemap.xml` too.
 - **Dependencies:** the backstage has two runtime dependencies on purpose. Adding one needs a
   good reason in the pull request.
 

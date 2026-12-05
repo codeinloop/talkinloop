@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talk in Loop · the audience joins the talk from their phones</title>
+<meta name="description" content="Slides where the audience reacts, votes and gets the links on their phones, in real time. Open source, runs on your laptop with one command.">
+<meta name="author" content="Danilo Dorgam">
+<meta name="theme-color" content="#f3f5f7">
+<link rel="canonical" href="https://talkinloop.codeinloop.com.br/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://talkinloop.codeinloop.com.br/">
+<link rel="alternate" hreflang="en" href="https://talkinloop.codeinloop.com.br/en/">
+<link rel="alternate" hreflang="x-default" href="https://talkinloop.codeinloop.com.br/">
+<link rel="alternate" type="text/markdown" href="index.md" title="Talk in Loop in Markdown">
+<link rel="describedby" href="../llms.txt">
+<meta property="og:site_name" content="Talk in Loop">
+<meta property="og:title" content="Talk in Loop">
+<meta property="og:description" content="The audience joins the talk from their phones: reactions on the big screen, polls and links in real time.">
+<meta property="og:image" content="https://talkinloop.codeinloop.com.br/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Slide on the big screen with reactions floating up and the poll score: 6 to 1">
+<meta property="og:url" content="https://talkinloop.codeinloop.com.br/en/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://talkinloop.codeinloop.com.br/#website",
+      "url": "https://talkinloop.codeinloop.com.br/",
+      "name": "Talk in Loop",
+      "inLanguage": [
+        "pt-BR",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://codeinloop.com.br/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://talkinloop.codeinloop.com.br/en/#webpage",
+      "url": "https://talkinloop.codeinloop.com.br/en/",
+      "name": "Talk in Loop · the audience joins the talk from their phones",
+      "description": "Slides where the audience reacts, votes and gets the links on their phones, in real time. Open source, runs on your laptop with one command.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://talkinloop.codeinloop.com.br/#website"
+      },
+      "about": {
+        "@id": "https://talkinloop.codeinloop.com.br/#software"
+      },
+      "primaryImageOfPage": "https://talkinloop.codeinloop.com.br/assets/og.jpg"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://talkinloop.codeinloop.com.br/#software",
+      "name": "Talk in Loop",
+      "description": "Open source slides where the audience reacts, votes and gets the links on their phones, in real time, while the presenter drives the slides from a phone with the script and a timer. Runs on a laptop with Docker and a free Cloudflare tunnel.",
+      "url": "https://talkinloop.codeinloop.com.br/en/",
+      "applicationCategory": "MultimediaApplication",
+      "applicationSubCategory": "Interactive presentations",
+      "operatingSystem": "Linux, macOS, Windows",
+      "softwareRequirements": "Docker, Git",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+      "inLanguage": [
+        "pt-BR",
+        "en"
+      ],
+      "image": "https://talkinloop.codeinloop.com.br/assets/og.jpg",
+      "screenshot": [
+        "https://talkinloop.codeinloop.com.br/assets/telao.webp",
+        "https://talkinloop.codeinloop.com.br/assets/plateia.webp",
+        "https://talkinloop.codeinloop.com.br/assets/passador.webp"
+      ],
+      "featureList": [
+        "Reactions on the big screen: You choose the emojis. An optional bot claps when the room goes quiet.",
+        "A poll on any slide: You ask out loud, the room answers 👍 or 👎, one vote per phone.",
+        "Links per slide: Every source you mention shows up on the audience's phones right away, and stays there.",
+        "The screen on the phone: For people far from the big screen: the current slide goes to the phone, with zoom.",
+        "A remote with a pointer: Drag your finger on the preview and a laser, or a spotlight, shows on the big screen.",
+        "Metrics afterwards: Peak audience, reactions per slide, votes and clicks on each link. No personal data stored.",
+        "Theme without touching CSS: Colors and fonts in a config file, with light and dark themes.",
+        "Bring your own deck: A skill for coding agents migrates PowerPoint, Google Slides and Keynote, speaker notes included.",
+        "Slides in React: Ready-made blocks for lists, cards, steps, numbers, code and video. Exports to PDF.",
+        "Portuguese and English: The audience and remote interfaces follow the language of the talk."
+      ],
+      "author": {
+        "@id": "https://talkinloop.codeinloop.com.br/#danilo"
+      },
+      "publisher": {
+        "@id": "https://codeinloop.com.br/#organization"
+      },
+      "sameAs": [
+        "https://github.com/codeinloop/talkinloop"
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://talkinloop.codeinloop.com.br/#code",
+      "name": "Talk in Loop",
+      "codeRepository": "https://github.com/codeinloop/talkinloop",
+      "programmingLanguage": "TypeScript",
+      "runtimePlatform": "Node.js",
+      "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+      "targetProduct": {
+        "@id": "https://talkinloop.codeinloop.com.br/#software"
+      },
+      "author": {
+        "@id": "https://talkinloop.codeinloop.com.br/#danilo"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://talkinloop.codeinloop.com.br/#danilo",
+      "name": "Danilo Dorgam",
+      "worksFor": {
+        "@id": "https://codeinloop.com.br/#organization"
+      },
+      "sameAs": [
+        "https://www.instagram.com/danilodorgam",
+        "https://www.linkedin.com/in/danilodorgam/"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://codeinloop.com.br/#organization",
+      "name": "Code in Loop",
+      "url": "https://codeinloop.com.br/",
+      "sameAs": [
+        "https://www.youtube.com/@codeinloopbr",
+        "https://github.com/codeinloop"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://talkinloop.codeinloop.com.br/en/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I have to redo my slides?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not from scratch. The repository ships a skill for coding agents that migrates PowerPoint, Google Slides, Keynote, PDF, reveal.js and Markdown, speaker notes included. It rewrites the content with the blocks used here; it does not copy the old layout box by box."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to know React?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The slides are a TSX file, but you build them from ready-made blocks: lists, cards, steps, numbers, code and video. Colors and fonts live in a config file. If you prefer, a coding agent writes the slides from your outline."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the venue's internet drops?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You keep presenting. Slides and videos come from your laptop, on localhost; only the audience stops reacting until the network is back. A phone hotspot works as plan B."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can it handle a large room?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Cloudflare Quick Tunnel takes 200 requests at once and changes address every time it starts. For a large room or a fixed address, the same command takes a named tunnel, on your own domain. This video explains how the tunnel works (in Portuguese)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can someone in the audience mess with my slides?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The audience page only reacts, votes and opens links. Changing slides, opening a poll and reading the metrics require the link with the token, which only shows in your terminal. So keep the terminal off the big screen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the audience have to install anything or sign up?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is a web page that opens from the QR code. No personal data is stored: the one-vote rule uses a random id kept in the browser, and the IP is not recorded."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does it cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nothing. The code is AGPL-3.0 and runs on your laptop. Your slides are yours, under any license you want."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="./">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#101418"/><path d="M9 16a7 7 0 0 1 12-5m2 5a7 7 0 0 1-12 5" fill="none" stroke="#5ec2f2" stroke-width="3" stroke-linecap="round"/></svg>
+      Talk in Loop
+    </a>
+    <nav>
+      <a class="hide" href="#start">Getting started</a>
+      <a class="hide" href="#features">Features</a>
+      <a class="hide" href="#faq">FAQ</a>
+      <a href="https://github.com/codeinloop/talkinloop">GitHub</a>
+      <a class="lang" href="../" hreflang="pt-BR" lang="pt-BR">Português</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <p class="kicker">Open source slides for people who give talks</p>
+      <h1>The audience joins the talk from their phones.</h1>
+      <p class="sub">People scan the QR code on the slide, react, vote and get the links you mention, in real time. You drive the slides from your phone, with the script and the timer in your hand.</p>
+      <div class="actions">
+        <a class="btn solid" href="#start">Run it on my laptop</a>
+        <a class="btn line" href="https://github.com/codeinloop/talkinloop"><span>See it on GitHub</span><span class="stars" data-stars hidden></span></a>
+        <button class="btn line" type="button" id="share" hidden>Send the link to myself</button>
+      </div>
+      <p class="trigger">Free and open source. No account for you, no sign-up for the audience. All you need is Docker.</p>
+
+      <div class="demo" id="demo">
+        <div class="screen">
+          <img id="slide" src="../assets/slide-titulo.webp" width="1280" height="720" fetchpriority="high" alt="Title slide of the starter talk, with the audience QR code">
+          <div class="rise" id="rise" aria-hidden="true"></div>
+          <div class="score" id="score" role="status" hidden>
+            <span>👍</span><b id="up">0</b>
+            <div class="bar empty" id="bar"><i style="width:50%"></i></div>
+            <b id="down">0</b><span>👎</span>
+          </div>
+        </div>
+        <div class="podium">
+          <span>You on stage:</span>
+          <button type="button" id="prev">Back</button>
+          <button type="button" id="next">Next</button>
+          <button type="button" id="poll" aria-pressed="false">Open poll</button>
+        </div>
+        <div class="phone" aria-label="Audience phone">
+          <header>
+            <div class="live"><i></i><span>live</span></div>
+            <h3>The title of your talk</h3>
+            <div class="now"><span>on screen now</span><b id="now">Title</b></div>
+          </header>
+          <div class="vote" id="vote" hidden>
+            <button type="button" data-choice="up" aria-pressed="false" aria-label="yes">👍</button>
+            <button type="button" data-choice="down" aria-pressed="false" aria-label="no">👎</button>
+          </div>
+          <p class="hint" id="hint">Tap a reaction down here and look at the big screen.</p>
+          <footer id="reactions">
+            <button type="button" aria-label="clap">👏</button>
+            <button type="button" aria-label="heart">❤️</button>
+            <button type="button" aria-label="fire">🔥</button>
+            <button type="button" aria-label="mind blown">🤯</button>
+          </footer>
+        </div>
+        <p class="note">This is a demo: here only you react. In a talk it is the whole room, and the server batches everything so the big screen never chokes.</p>
+      </div>
+    </div>
+
+    <section id="why">
+      <h2>The phone is already in the audience's hand.</h2>
+      <p class="lede">Today it competes with you. Here it becomes part of the talk.</p>
+      <dl class="shift">
+        <div><dt>“Any questions?” and the room goes quiet.</dt><dd>The room answers 👍 or 👎 in seconds.<span>You ask out loud, on any slide, and the score shows on the big screen.</span></dd></div>
+        <div><dt>People taking photos of the slide to get a link.</dt><dd>The link lands on each person's phone.<span>It shows up when you reach the slide and stays there until the talk ends.</span></dd></div>
+        <div><dt>You cannot tell if the room is with you.</dt><dd>Reactions float up on the big screen right away.<span>Afterwards, the metrics show which slides moved the room and which links were opened.</span></dd></div>
+        <div><dt>A polling tool in another tab.</dt><dd>The interaction lives inside the deck itself.<span>No tab to switch to, no account to create, no plan to pay for.</span></dd></div>
+      </dl>
+      <div class="proof">
+        <div><b>200</b><span>phones reacting at the same time in the load test, without choking the big screen.</span></div>
+        <div><b>4/s</b><span>is the most messages each phone receives: reactions travel in batches.</span></div>
+        <div><b>0</b><span>accounts to create. Not for you, not for the audience.</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Three screens, one for each person.</h2>
+      <p class="lede">These are captures of the product running, untouched.</p>
+      <div class="views">
+        <figure>
+          <img src="../assets/telao.webp" width="1280" height="720" loading="lazy" alt="Slide on the big screen with reactions floating up and the poll score: 6 to 1">
+          <figcaption><b>The big screen</b><span>The slides, the reactions floating up and the poll score while it is open. It runs on localhost: no dependency on the venue's internet.</span></figcaption>
+        </figure>
+        <figure class="tall">
+          <img src="../assets/plateia.webp" width="390" height="780" loading="lazy" alt="Audience page on a phone: poll, links mentioned and reaction buttons">
+          <figcaption><b>The audience</b><span>Joins through the QR code, nothing to install. Reacts, votes and opens the links on the slide.</span></figcaption>
+        </figure>
+        <figure class="tall">
+          <img src="../assets/passador.webp" width="390" height="780" loading="lazy" alt="Remote on the presenter's phone: timer, script, slide preview and buttons">
+          <figcaption><b>The presenter</b><span>Script, timer, pointer and the next button, all with one hand.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="start">
+      <h2>From clone to stage in three steps.</h2>
+      <p class="lede">You need Git and Docker. No account anywhere, no domain.</p>
+      <div class="start">
+        <ol>
+          <li><b>Clone and start</b><span>It starts the server with the slides inside and opens a free Cloudflare tunnel.</span></li>
+          <li><b>Open the stage link</b><span>On the laptop connected to the projector. The audience QR code shows up on the slides by itself.</span></li>
+          <li><b>Point your phone at the terminal</b><span>The QR code printed there opens the remote. Whoever has that link controls the slides.</span></li>
+        </ol>
+        <div class="shell">
+        <div class="term" aria-label="Terminal output"><span class="d">$</span> git clone https://github.com/codeinloop/talkinloop
+<span class="d">$</span> cd talkinloop
+<span class="d">$</span> docker compose up --build
+
+  <span class="p">palco</span>     http://localhost:8080/apresentador/?token=…
+  <span class="p">plateia</span>   https://quatro-palavras.trycloudflare.com
+  <span class="p">passador</span>  https://quatro-palavras.trycloudflare.com/…
+  <span class="p">métricas</span>  http://localhost:8080/apresentador/metricas</div>
+        <button type="button" id="copy">Copy the commands</button>
+        </div>
+      </div>
+      <p class="after">What starts is the starter talk, with one slide for each feature. For your own, <code>npm run new -- my-talk</code> copies that base, or a coding agent migrates your PowerPoint. <a href="https://github.com/codeinloop/talkinloop#make-your-own-talk">The steps are in the README.</a></p>
+    </section>
+
+    <section id="features">
+      <h2>What comes with it.</h2>
+      <dl class="list">
+        <div><dt>Reactions on the big screen</dt><dd>You choose the emojis. An optional bot claps when the room goes quiet.</dd></div>
+        <div><dt>A poll on any slide</dt><dd>You ask out loud, the room answers 👍 or 👎, one vote per phone.</dd></div>
+        <div><dt>Links per slide</dt><dd>Every source you mention shows up on the audience's phones right away, and stays there.</dd></div>
+        <div><dt>The screen on the phone</dt><dd>For people far from the big screen: the current slide goes to the phone, with zoom.</dd></div>
+        <div><dt>A remote with a pointer</dt><dd>Drag your finger on the preview and a laser, or a spotlight, shows on the big screen.</dd></div>
+        <div><dt>Metrics afterwards</dt><dd>Peak audience, reactions per slide, votes and clicks on each link. No personal data stored.</dd></div>
+        <div><dt>Theme without touching CSS</dt><dd>Colors and fonts in a config file, with light and dark themes.</dd></div>
+        <div><dt>Bring your own deck</dt><dd>A skill for coding agents migrates PowerPoint, Google Slides and Keynote, speaker notes included.</dd></div>
+        <div><dt>Slides in React</dt><dd>Ready-made blocks for lists, cards, steps, numbers, code and video. Exports to PDF.</dd></div>
+        <div><dt>Portuguese and English</dt><dd>The audience and remote interfaces follow the language of the talk.</dd></div>
+      </dl>
+    </section>
+
+    <section id="faq">
+      <h2>Before you go on stage.</h2>
+      <div class="faq">
+        <details open><summary>Do I have to redo my slides?</summary><p>Not from scratch. The repository ships a skill for coding agents that migrates PowerPoint, Google Slides, Keynote, PDF, reveal.js and Markdown, speaker notes included. It rewrites the content with the blocks used here; it does not copy the old layout box by box.</p></details>
+        <details><summary>Do I need to know React?</summary><p>The slides are a TSX file, but you build them from ready-made blocks: lists, cards, steps, numbers, code and video. Colors and fonts live in a config file. If you prefer, a coding agent writes the slides from your outline.</p></details>
+        <details><summary>What if the venue's internet drops?</summary><p>You keep presenting. Slides and videos come from your laptop, on localhost; only the audience stops reacting until the network is back. A phone hotspot works as plan B.</p></details>
+        <details><summary>Can it handle a large room?</summary><p>The Cloudflare Quick Tunnel takes 200 requests at once and changes address every time it starts. For a large room or a fixed address, the same command takes a named tunnel, on your own domain. <a href="https://youtu.be/mKwYfgOIAYg">This video explains how the tunnel works</a> (in Portuguese).</p></details>
+        <details><summary>Can someone in the audience mess with my slides?</summary><p>No. The audience page only reacts, votes and opens links. Changing slides, opening a poll and reading the metrics require the link with the token, which only shows in your terminal. So keep the terminal off the big screen.</p></details>
+        <details><summary>Does the audience have to install anything or sign up?</summary><p>No. It is a web page that opens from the QR code. No personal data is stored: the one-vote rule uses a random id kept in the browser, and the IP is not recorded.</p></details>
+        <details><summary>How much does it cost?</summary><p>Nothing. The code is AGPL-3.0 and runs on your laptop. Your slides are yours, under any license you want.</p></details>
+      </div>
+    </section>
+
+    <section class="close">
+      <h2>At your next talk, the room takes part.</h2>
+      <div class="actions">
+        <a class="btn solid" href="#start">Run it on my laptop</a>
+        <a class="btn line" href="https://github.com/codeinloop/talkinloop"><span>See it on GitHub</span><span class="stars" data-stars hidden></span></a>
+      </div>
+      <p class="trigger">Three commands. The first start takes longer, while Docker builds the image.</p>
+    </section>
+  </main>
+</div>
+
+<div class="author">
+  <div class="wrap">
+    <div>
+      <h2>Created by Danilo Dorgam, from Code in Loop.</h2>
+      <p>It was born for a talk at DevOpsDays Brasília 2026 and became an open project because people asked. I write and record about development, DevOps and homelab, in Portuguese. If you present with it, let me know.</p>
+    </div>
+    <ul>
+      <li><a href="https://codeinloop.com.br/links">Code in Loop<small>all links</small></a></li>
+      <li><a href="https://www.youtube.com/@codeinloopbr">YouTube<small>@codeinloopbr</small></a></li>
+      <li><a href="https://www.instagram.com/danilodorgam">Instagram<small>@danilodorgam</small></a></li>
+      <li><a href="https://www.linkedin.com/in/danilodorgam/">LinkedIn<small>Danilo Dorgam</small></a></li>
+    </ul>
+  </div>
+</div>
+
+<div class="wrap">
+  <footer class="end">
+    <span>Code under AGPL-3.0. Your slides are yours, under any license.</span>
+    <span><a href="https://github.com/codeinloop/talkinloop">github.com/codeinloop/talkinloop</a></span>
+  </footer>
+</div>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>

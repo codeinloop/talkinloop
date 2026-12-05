@@ -1,0 +1,20 @@
+# Talk in Loop
+
+> Open source slides (AGPL-3.0) that the audience joins from their phones: reactions on the big screen, a poll on any slide and the links the speaker mentions, in real time. The presenter drives the slides from a phone, with the script, a timer and a pointer. It runs on the speaker's laptop with Docker and a free Cloudflare tunnel, with no account for the speaker or the audience.
+
+The slides are React (a Next.js static export) and the live server is TypeScript on Node.js. A skill for coding agents migrates PowerPoint, Google Slides, Keynote, PDF, reveal.js and Markdown decks. Created by Danilo Dorgam, from Code in Loop, for a talk at DevOpsDays Brasília 2026. The interface comes in Portuguese and English.
+
+## Pages
+
+- [Talk in Loop (English)](https://talkinloop.codeinloop.com.br/en/index.md): what it does, how to start, features and FAQ
+- [Talk in Loop (Português)](https://talkinloop.codeinloop.com.br/index.md): the same page in Portuguese
+
+## Code and docs
+
+- [Repository](https://github.com/codeinloop/talkinloop): source code and license
+- [README](https://github.com/codeinloop/talkinloop#readme): how to run it and make your own talk
+- [AGENTS.md](https://github.com/codeinloop/talkinloop/blob/main/AGENTS.md): slide format, blocks and theme tokens, for coding agents (in Portuguese)
+
+## Optional
+
+- [How the Cloudflare tunnel works](https://youtu.be/mKwYfgOIAYg): video, in Portuguese

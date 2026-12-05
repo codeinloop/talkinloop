@@ -109,6 +109,9 @@ section .lede { margin-top: 18px; max-width: 34em; color: var(--soft); font-size
 .shell .term { width: 100%; }
 .shell button { font: 600 16px var(--body); color: var(--paper); background: var(--ink); border: 2px solid var(--ink); border-radius: 12px; padding: 12px 22px; cursor: pointer; }
 .shell button:hover { background: #000; }
+/* o pedido para o agente é texto corrido: quebra a linha em vez de rolar */
+.ask { margin-top: 36px; max-width: 920px; }
+.ask .term { white-space: pre-wrap; overflow-wrap: anywhere; }
 .after { margin-top: 40px; max-width: 40em; color: var(--soft); }
 .after code { font: 500 .9em var(--mono); background: #fff; border: 1px solid var(--rule); border-radius: 6px; padding: 2px 6px; white-space: nowrap; }
 

@@ -8,6 +8,20 @@ Free and open source. No account for you, no sign-up for the audience. All you n
 - Code: https://github.com/codeinloop/talkinloop
 - [Português](https://talkinloop.codeinloop.com.br/)
 
+## Not a terminal person? Ask an agent
+
+Paste the request below into an AI agent that runs commands on your computer, such as Claude Code (also in the Claude desktop app), Codex or Cursor. It installs whatever is missing, always with your permission, and builds the talk with you.
+
+```text
+I want to make a presentation with Talk in Loop (https://github.com/codeinloop/talkinloop). I can't code: do each step for me and talk to me in plain English, even though the project's guides are in Portuguese.
+
+1. Find out whether my computer runs Windows, macOS or Linux and check whether I have Git, Node.js 22.18 or newer, Docker, and Chrome or Edge. Install whatever is missing the official way for my system. Before each install, tell me what you are installing and why, and let me know when I need to type my password, click something on screen or restart the computer.
+2. Download the project to a folder that is easy to find, read AGENTS.md and follow the skill in .claude/skills/nova-apresentacao. If I already have slides, use .claude/skills/migrar-apresentacao instead.
+3. Ask me what the skill asks for (topic, audience, length, the one sentence the audience should take home) and whether I have an outline, an article or a slide file to reuse.
+4. Render the slides as images, check that nothing is cut off and show them to me.
+5. Start the presentation with Docker and explain which link I open on the laptop connected to the projector, which address the audience uses and how I change slides from my phone. Remind me that the link with the token is mine alone and must never appear on the big screen.
+```
+
 ## The phone is already in the audience's hand
 
 Today it competes with you. Here it becomes part of the talk.

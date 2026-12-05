@@ -14,6 +14,8 @@ const PAGES = [
 ];
 const ALTERNATES = { "pt-BR": `${ORIGIN}/`, en: `${ORIGIN}/en/`, "x-default": `${ORIGIN}/` };
 const SIGNAL = "search=yes, ai-input=yes, ai-train=no";
+const GUIDE = `${ORIGIN}/agente.md`;
+const REPO = fileURLToPath(new URL("../", import.meta.url));
 const SEARCH_BOTS = ["OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "ChatGPT-User", "Claude-User", "Perplexity-User"];
 const TRAINING_BOTS = ["GPTBot", "ClaudeBot", "Google-Extended", "Applebot-Extended", "CCBot", "Bytespider", "Amazonbot", "Meta-ExternalAgent"];
 
@@ -162,17 +164,17 @@ for (const page of PAGES) {
     for (const ref of refs.filter((r) => r?.startsWith(`${ORIGIN}/`))) assert.ok(exists(fileFor(ref)), ref);
   });
 
-  test(`${page.file}: the prompt for an AI agent is on the page and in the Markdown copy`, () => {
+  test(`${page.file}: the prompt for an AI agent is short, points to the guide and is in the Markdown copy`, () => {
     const { html } = load();
     const block = html.match(/<div class="term" id="prompt">([\s\S]*?)<\/div>/);
     assert.ok(block, "no #prompt");
     assert.match(html, /<button type="button" id="copyPrompt">/);
     const prompt = block[1].trim();
     assert.doesNotMatch(prompt, /<|&/, "the prompt is copied as text: no markup");
-    assert.ok(prompt.includes("https://github.com/codeinloop/talkinloop"));
-    for (const [, skill] of prompt.matchAll(/(\.claude\/skills\/[\w-]+)/g)) {
-      assert.ok(existsSync(fileURLToPath(new URL(`../${skill}/SKILL.md`, import.meta.url))), skill);
-    }
+    assert.ok(prompt.length <= 600, `the details go in the guide, not in the prompt (${prompt.length} chars)`);
+    assert.ok(prompt.includes(GUIDE), "the prompt does not point to the guide");
+    assert.match(prompt, /curl -fsSL/);
+    assert.match(prompt, /curl\.exe -fsSL/);
     assert.ok(read(page.file.replace(/index\.html$/, "index.md")).includes(prompt), "the Markdown copy has another prompt");
   });
 
@@ -196,4 +198,25 @@ test("llms.txt summarizes the project and links to files that exist", () => {
   const own = [...llms.matchAll(/\]\((https:\/\/[^)]+)\)/g)].map((m) => m[1]).filter((u) => u.startsWith(`${ORIGIN}/`));
   assert.ok(own.length >= 2);
   for (const url of own) assert.ok(exists(fileFor(url)), url);
+});
+
+// The guide is read raw (curl) by agents that copy commands from it: everything it cites must exist.
+test("the agent guide cites only npm scripts, files and skills that exist", () => {
+  const guide = read("agente.md");
+  assert.match(guide, /^# Talk in Loop/);
+  assert.ok(guide.includes(`curl -fsSL ${GUIDE}`), "the guide tells how to download itself");
+  const scripts = JSON.parse(readFileSync(join(REPO, "deck/package.json"), "utf8")).scripts;
+  const used = [...new Set([...guide.matchAll(/npm run (\w[\w:-]*)/g)].map((m) => m[1]))];
+  assert.ok(used.length >= 4, `npm scripts: ${used}`);
+  for (const name of used) assert.ok(name in scripts, `npm run ${name} is not a deck script`);
+  for (const path of ["AGENTS.md", ".claude/skills/nova-apresentacao/SKILL.md", ".claude/skills/migrar-apresentacao/SKILL.md", "deck/talks/starter", "docker-compose.yml", ".env.example"]) {
+    assert.ok(guide.includes(path.replace(/\/SKILL\.md$/, "")), `the guide does not mention ${path}`);
+    assert.ok(existsSync(join(REPO, path)), `${path} does not exist`);
+  }
+  for (const [, skill] of guide.matchAll(/\.claude\/skills\/([\w-]+)/g)) assert.ok(existsSync(join(REPO, ".claude/skills", skill, "SKILL.md")), skill);
+  assert.doesNotMatch(guide, /\\\|/, "an escaped pipe would be copied with the backslash");
+});
+
+test("llms.txt points agents to the guide", () => {
+  assert.ok(read("llms.txt").includes(`](${GUIDE})`));
 });

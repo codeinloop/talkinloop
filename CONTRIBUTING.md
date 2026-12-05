@@ -73,6 +73,10 @@ If you changed anything visual, run `npm run png` in `deck/` and look at the ima
 - **The landing page** exists in Portuguese (`site/index.html`) and English (`site/en/index.html`),
   each with a Markdown copy (`index.md`) for AI agents and the FAQ repeated in the JSON-LD. A text
   change goes into all four; a new page goes into `site/sitemap.xml` too.
+- **The guide for coding agents** (`site/agente.md`) is what the request on the landing page tells
+  an agent to download and follow. It cites the deck's npm scripts, `AGENTS.md` and the skills;
+  when one of them changes, update the guide (the site test fails if it cites something that no
+  longer exists).
 - **Dependencies:** the backstage has two runtime dependencies on purpose. Adding one needs a
   good reason in the pull request.
 

@@ -10,17 +10,17 @@ Grátis e de código aberto. Sem conta para você, sem cadastro para a plateia. 
 
 ## Não usa terminal? Peça para um agente
 
-Cole o pedido abaixo num agente de IA que roda comandos no seu computador, como o Claude Code (também no app de desktop do Claude), o Codex ou o Cursor. Ele instala o que faltar, sempre com a sua permissão, e monta a apresentação junto com você.
+Copie o pedido abaixo e cole num agente de IA que roda comandos no seu computador: o Claude Code (no app do Claude para desktop ou no terminal), o Codex ou o Cursor. Ele baixa o nosso guia e segue passo a passo: confere o que falta, instala com a sua permissão, monta a palestra com você, revisa cada slide e deixa tudo no ar.
 
 ```text
-Quero montar uma apresentação com o Talk in Loop (https://github.com/codeinloop/talkinloop). Não sei programar: faça cada passo por mim e fale comigo sem jargão.
+Quero criar e apresentar uma palestra com o Talk in Loop. No terminal deste computador, salve o guia:
 
-1. Descubra se o meu computador é Windows, macOS ou Linux e confira se tenho Git, Node.js 22.18 ou mais novo, Docker e o Chrome ou o Edge. Instale o que faltar pelo jeito oficial do meu sistema. Antes de cada instalação, diga o que vai instalar e para quê, e me avise quando eu precisar digitar a senha, clicar em algo na tela ou reiniciar o computador.
-2. Baixe o projeto numa pasta fácil de achar, leia o AGENTS.md e siga a skill em .claude/skills/nova-apresentacao. Se eu já tiver slides prontos, use a .claude/skills/migrar-apresentacao.
-3. Me pergunte o que a skill pede (tema, público, tempo de fala, a frase que a plateia deve levar para casa) e se tenho um roteiro, um artigo ou um arquivo de slides para aproveitar.
-4. Gere as imagens dos slides, confira se nada ficou cortado e me mostre.
-5. Suba a apresentação com o Docker e me explique qual link abro no notebook ligado ao projetor, qual endereço a plateia usa e como passo os slides pelo celular. Lembre que o link com token é só meu e não pode aparecer no telão.
+curl -fsSL https://talkinloop.codeinloop.com.br/agente.md -o "$HOME/talkinloop-guia.md"
+
+(no PowerShell do Windows: curl.exe -fsSL, salvando em "$HOME\talkinloop-guia.md"). Leia o arquivo salvo inteiro, até a última linha, "fim do guia", e siga as instruções do começo ao fim, sem pular nenhuma fase. Se você não consegue rodar comandos neste computador, me diga isso e pare.
 ```
+
+Num chat comum, como o ChatGPT ou o Claude no navegador, não funciona: o agente precisa rodar comandos no seu computador. [Veja o guia que ele segue.](https://talkinloop.codeinloop.com.br/agente.md)
 
 ## O celular já está na mão da plateia
 

@@ -11,7 +11,7 @@ export default function Chrome({ kind, index, total, url, style }: { kind?: stri
         <span>{config.author.tagline}</span>
       </div>
       {config.poweredBy !== false && (
-        <a className="powered" href="https://talkinloop.codeinloop.com.br" target="_blank" rel="noopener">{t.deck.poweredBy}</a>
+        <a className="powered" href={t.deck.site} target="_blank" rel="noopener">{t.deck.poweredBy}</a>
       )}
       <div className="qr">
         <div className="qr-meta">

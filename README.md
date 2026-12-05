@@ -1,6 +1,6 @@
 # Talk in Loop
 
-**English** · [Português](README.pt-BR.md) · [talkinloop.codeinloop.com.br](https://talkinloop.codeinloop.com.br)
+**English** · [Português](README.pt-BR.md) · [talkinloop.codeinloop.com.br](https://talkinloop.codeinloop.com.br/en/)
 
 A slide deck the audience joins from their phones: they scan the QR code, react (reactions float
 up on the big screen), vote 👍/👎 and get the links as the talk moves on. The presenter drives the

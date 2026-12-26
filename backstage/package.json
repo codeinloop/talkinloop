@@ -12,17 +12,17 @@
   },
   "dependencies": {
     "qrcode": "^1.5.4",
-    "ws": "8.23.1"
+    "ws": "8.23.4"
   },
   "type": "module",
   "engines": {
     "node": ">=22.18"
   },
   "devDependencies": {
-    "@types/node": "^22.20.7",
+    "@types/node": "^22.20.8",
     "@types/qrcode": "^1.5.6",
     "@types/ws": "^8.18.2",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "author": "Danilo Dorgam (https://codeinloop.com.br/links)"
 }
